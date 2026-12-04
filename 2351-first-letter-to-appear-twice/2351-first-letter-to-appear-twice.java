@@ -1,24 +1,18 @@
 
 class Solution {
     public char repeatedCharacter(String s) {
-        char res = 'a';
+        boolean[] seen = new boolean[26];
 
-        for (int i = 0; i < s.length(); i++) {
-            boolean repeat = false;
+        for(int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
 
-            for (int j = 0; j < i; j++) {
-                if (s.charAt(i) == s.charAt(j)) {
-                    repeat = true;
-                    break;
-                }
+            if(seen[ch - 'a']) {
+                return ch;
             }
 
-            if (repeat) {
-                res = s.charAt(i);
-                break;
-            }
+            seen[ch - 'a'] = true;
         }
 
-        return res;
+        return 'a';
     }
 }
